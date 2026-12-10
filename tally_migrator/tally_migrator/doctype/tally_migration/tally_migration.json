@@ -1,0 +1,344 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "TMIG-.#####",
+ "creation": "2026-12-11 10:00:00.000000",
+ "custom": 0,
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "status",
+  "cb0",
+  "company_name",
+  "company_abbr",
+  "company",
+  "src_sb",
+  "tally_company",
+  "gateway_url",
+  "source_folder",
+  "cb1",
+  "books_from",
+  "migrate_from",
+  "migrate_to",
+  "opt_sb",
+  "perpetual_inventory",
+  "allow_negative_stock",
+  "create_unused_masters",
+  "keep_voucher_numbers",
+  "migrate_open_orders",
+  "create_udf_fields",
+  "cb2",
+  "party_classification",
+  "stock_group_as",
+  "stock_category_as",
+  "service_line_hsn",
+  "fixed_service_hsn",
+  "delta_sb",
+  "auto_amend_altered",
+  "on_deleted_in_tally",
+  "duplicate_guard",
+  "map_sb",
+  "voucher_types",
+  "ledger_map",
+  "field_map",
+  "res_sb",
+  "last_snapshot",
+  "summary",
+  "checks",
+  "log"
+ ],
+ "fields": [
+  {
+   "description": "e.g. ABC Traders - Tally to ERPNext",
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Title",
+   "reqd": 1
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Draft\nSnapshot Loaded\nProfiled\nIn Progress\nMigrated\nAudited\nFailed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb0",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Created by the migration if it does not exist yet",
+   "fieldname": "company_name",
+   "fieldtype": "Data",
+   "label": "ERPNext Company Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company_abbr",
+   "fieldtype": "Data",
+   "label": "Company Abbreviation",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "src_sb",
+   "fieldtype": "Section Break",
+   "label": "Tally source"
+  },
+  {
+   "description": "Exactly as in Tally (needed only for the XML gateway)",
+   "fieldname": "tally_company",
+   "fieldtype": "Data",
+   "label": "Tally Company Name"
+  },
+  {
+   "default": "http://localhost:9000",
+   "description": "Tally > F1 Help > Settings > Connectivity > Client/Server = Both, port 9000. Use the LAN IP of the Tally PC if localhost does not answer",
+   "fieldname": "gateway_url",
+   "fieldtype": "Data",
+   "label": "Tally XML Gateway"
+  },
+  {
+   "description": "Masters export + Day Book exports + optional balance files (bal_YYYYMMDD_YYYYMMDD.xml)",
+   "fieldname": "source_folder",
+   "fieldtype": "Data",
+   "label": "Folder with Tally XML files (on the server)"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "books_from",
+   "fieldtype": "Date",
+   "label": "Tally Books Beginning",
+   "read_only": 1
+  },
+  {
+   "description": "Vouchers before this date come in only as opening balances (bill-wise parties, ledgers, stock)",
+   "fieldname": "migrate_from",
+   "fieldtype": "Date",
+   "label": "Migrate vouchers from",
+   "reqd": 1
+  },
+  {
+   "description": "Blank = everything in the snapshot",
+   "fieldname": "migrate_to",
+   "fieldtype": "Date",
+   "label": "Migrate vouchers up to"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "opt_sb",
+   "fieldtype": "Section Break",
+   "label": "Options"
+  },
+  {
+   "default": "1",
+   "fieldname": "perpetual_inventory",
+   "fieldtype": "Check",
+   "label": "Perpetual inventory (stock value in accounts)"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_negative_stock",
+   "fieldtype": "Check",
+   "label": "Allow negative stock (as Tally does)"
+  },
+  {
+   "default": "0",
+   "fieldname": "create_unused_masters",
+   "fieldtype": "Check",
+   "label": "Also create unused ledgers / items / parties"
+  },
+  {
+   "default": "1",
+   "fieldname": "keep_voucher_numbers",
+   "fieldtype": "Check",
+   "label": "Use Tally voucher numbers as document names when valid"
+  },
+  {
+   "default": "1",
+   "fieldname": "migrate_open_orders",
+   "fieldtype": "Check",
+   "label": "Create pending Sales / Purchase Orders"
+  },
+  {
+   "default": "1",
+   "fieldname": "create_udf_fields",
+   "fieldtype": "Check",
+   "label": "Create custom fields for Tally UDFs automatically"
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "By transactions",
+   "fieldname": "party_classification",
+   "fieldtype": "Select",
+   "label": "Customer / Supplier decided",
+   "options": "By transactions\nBy Tally group"
+  },
+  {
+   "default": "Item Group",
+   "fieldname": "stock_group_as",
+   "fieldtype": "Select",
+   "label": "Tally Stock Group becomes",
+   "options": "Item Group\nBrand"
+  },
+  {
+   "default": "Brand",
+   "fieldname": "stock_category_as",
+   "fieldtype": "Select",
+   "label": "Tally Stock Category becomes",
+   "options": "Brand\nItem Group\nIgnore"
+  },
+  {
+   "default": "Ledger SAC, else goods HSN of the invoice",
+   "description": "GSTR-1 rejects any line without HSN (error RET191106)",
+   "fieldname": "service_line_hsn",
+   "fieldtype": "Select",
+   "label": "HSN/SAC on freight / charge lines",
+   "options": "Ledger SAC, else goods HSN of the invoice\nGoods HSN of the invoice\nFixed code"
+  },
+  {
+   "depends_on": "eval:doc.service_line_hsn=='Fixed code'",
+   "fieldname": "fixed_service_hsn",
+   "fieldtype": "Data",
+   "label": "Fixed HSN/SAC"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "delta_sb",
+   "fieldtype": "Section Break",
+   "label": "Re-migration (new Tally backup later)"
+  },
+  {
+   "default": "0",
+   "description": "Off = list them for review. On = cancel + amend when nothing in ERPNext depends on them",
+   "fieldname": "auto_amend_altered",
+   "fieldtype": "Check",
+   "label": "Amend ERPNext documents changed in Tally after migration"
+  },
+  {
+   "default": "Report only",
+   "fieldname": "on_deleted_in_tally",
+   "fieldtype": "Select",
+   "label": "Vouchers deleted / cancelled in Tally after migration",
+   "options": "Report only\nCancel in ERPNext"
+  },
+  {
+   "default": "1",
+   "fieldname": "duplicate_guard",
+   "fieldtype": "Check",
+   "label": "Do not post a Tally voucher that already exists in ERPNext (typed in both)"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "map_sb",
+   "fieldtype": "Section Break",
+   "label": "Mapping"
+  },
+  {
+   "fieldname": "voucher_types",
+   "fieldtype": "Table",
+   "label": "Voucher Types",
+   "options": "Tally Migration Voucher Type"
+  },
+  {
+   "fieldname": "ledger_map",
+   "fieldtype": "Table",
+   "label": "Ledger Overrides",
+   "options": "Tally Migration Ledger Map"
+  },
+  {
+   "fieldname": "field_map",
+   "fieldtype": "Table",
+   "label": "Tally UDF / Extra Fields",
+   "options": "Tally Migration Field Map"
+  },
+  {
+   "fieldname": "res_sb",
+   "fieldtype": "Section Break",
+   "label": "Results"
+  },
+  {
+   "fieldname": "last_snapshot",
+   "fieldtype": "Link",
+   "label": "Last Snapshot",
+   "options": "Tally Snapshot",
+   "read_only": 1
+  },
+  {
+   "fieldname": "summary",
+   "fieldtype": "Code",
+   "label": "Summary",
+   "options": "JSON",
+   "read_only": 1
+  },
+  {
+   "fieldname": "checks",
+   "fieldtype": "Table",
+   "label": "Checklist",
+   "options": "Tally Migration Check",
+   "read_only": 1
+  },
+  {
+   "fieldname": "log",
+   "fieldtype": "Long Text",
+   "label": "Log",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-11 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Tally Migrator",
+ "name": "Tally Migration",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 1
+}

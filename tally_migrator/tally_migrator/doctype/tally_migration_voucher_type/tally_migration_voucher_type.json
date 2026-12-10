@@ -1,0 +1,66 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-11 10:00:00.000000",
+ "custom": 0,
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tally_type",
+  "base_type",
+  "vouchers",
+  "action",
+  "note"
+ ],
+ "fields": [
+  {
+   "fieldname": "tally_type",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Tally Voucher Type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "base_type",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Tally Base Type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "vouchers",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Vouchers",
+   "read_only": 1
+  },
+  {
+   "default": "Auto",
+   "fieldname": "action",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "ERPNext Document",
+   "options": "Auto\nSales Invoice\nPurchase Invoice\nSales Return\nPurchase Return\nPayment Entry\nJournal Entry\nStock Entry\nStock Reconciliation\nDelivery Note\nPurchase Receipt\nSales Order\nPurchase Order\nSkip"
+  },
+  {
+   "fieldname": "note",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Note",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-11 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Tally Migrator",
+ "name": "Tally Migration Voucher Type",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

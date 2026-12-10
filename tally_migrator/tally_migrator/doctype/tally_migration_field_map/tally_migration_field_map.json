@@ -1,0 +1,92 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-11 10:00:00.000000",
+ "custom": 0,
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "object_type",
+  "source",
+  "label",
+  "tally_type",
+  "values_seen",
+  "target_doctype",
+  "fieldname",
+  "fieldtype",
+  "create_field"
+ ],
+ "fields": [
+  {
+   "fieldname": "object_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Tally Object",
+   "options": "Ledger\nStock Item\nVoucher\nVoucher Item Line\nVoucher Ledger Line\nGroup\nStock Group\nCost Centre"
+  },
+  {
+   "description": "UDF:NAME for TDL user fields, or the XML tag path",
+   "fieldname": "source",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Tally Field"
+  },
+  {
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Label"
+  },
+  {
+   "fieldname": "tally_type",
+   "fieldtype": "Data",
+   "label": "Tally Type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "values_seen",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Values in Tally",
+   "read_only": 1
+  },
+  {
+   "description": "Comma separated; blank = automatic",
+   "fieldname": "target_doctype",
+   "fieldtype": "Small Text",
+   "label": "ERPNext DocType(s)"
+  },
+  {
+   "fieldname": "fieldname",
+   "fieldtype": "Data",
+   "label": "Custom Field Name"
+  },
+  {
+   "default": "Data",
+   "fieldname": "fieldtype",
+   "fieldtype": "Select",
+   "label": "Field Type",
+   "options": "Data\nSmall Text\nFloat\nCurrency\nDate\nCheck\nInt"
+  },
+  {
+   "default": "1",
+   "fieldname": "create_field",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Create Field"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-11 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Tally Migrator",
+ "name": "Tally Migration Field Map",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

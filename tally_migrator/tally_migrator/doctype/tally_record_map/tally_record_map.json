@@ -1,0 +1,184 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "hash",
+ "creation": "2026-12-11 10:00:00.000000",
+ "custom": 0,
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "migration",
+  "object_type",
+  "tally_name",
+  "tally_guid",
+  "voucher_type",
+  "voucher_no",
+  "base_type",
+  "voucher_date",
+  "amount",
+  "cb",
+  "status",
+  "reference_doctype",
+  "reference_name",
+  "other_docs",
+  "reason",
+  "sb",
+  "fingerprint",
+  "alterid",
+  "first_snapshot",
+  "last_snapshot"
+ ],
+ "fields": [
+  {
+   "fieldname": "migration",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Tally Migration",
+   "options": "Tally Migration",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "object_type",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Tally Object"
+  },
+  {
+   "fieldname": "tally_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Tally Name / Number"
+  },
+  {
+   "fieldname": "tally_guid",
+   "fieldtype": "Data",
+   "label": "Tally GUID",
+   "search_index": 1
+  },
+  {
+   "fieldname": "voucher_type",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Tally Voucher Type"
+  },
+  {
+   "fieldname": "voucher_no",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Tally Voucher No",
+   "search_index": 1
+  },
+  {
+   "fieldname": "base_type",
+   "fieldtype": "Data",
+   "label": "Tally Base Type"
+  },
+  {
+   "fieldname": "voucher_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount"
+  },
+  {
+   "fieldname": "cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Posted\nSkipped\nFailed\nAltered in Tally\nDeleted in Tally\nCancelled in Tally\nPossible Duplicate\nUpdated\nPending"
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "ERPNext DocType",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Dynamic Link",
+   "in_list_view": 1,
+   "label": "ERPNext Document",
+   "options": "reference_doctype"
+  },
+  {
+   "fieldname": "other_docs",
+   "fieldtype": "Small Text",
+   "label": "Other ERPNext Documents"
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Small Text",
+   "label": "Reason / Error"
+  },
+  {
+   "fieldname": "sb",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "fingerprint",
+   "fieldtype": "Data",
+   "label": "Fingerprint"
+  },
+  {
+   "fieldname": "alterid",
+   "fieldtype": "Data",
+   "label": "Tally Alter ID"
+  },
+  {
+   "fieldname": "first_snapshot",
+   "fieldtype": "Link",
+   "label": "First Snapshot",
+   "options": "Tally Snapshot"
+  },
+  {
+   "fieldname": "last_snapshot",
+   "fieldtype": "Link",
+   "label": "Last Snapshot",
+   "options": "Tally Snapshot"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-11 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Tally Migrator",
+ "name": "Tally Record Map",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "tally_name"
+}

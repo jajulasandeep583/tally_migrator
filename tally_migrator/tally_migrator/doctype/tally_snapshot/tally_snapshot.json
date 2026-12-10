@@ -1,0 +1,168 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "TSNAP-.#####",
+ "creation": "2026-12-11 10:00:00.000000",
+ "custom": 0,
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "migration",
+  "label",
+  "status",
+  "source",
+  "folder",
+  "cb",
+  "is_baseline",
+  "voucher_from",
+  "voucher_to",
+  "vouchers",
+  "masters",
+  "parsed_on",
+  "sb",
+  "data_file",
+  "files",
+  "delta"
+ ],
+ "fields": [
+  {
+   "fieldname": "migration",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Tally Migration",
+   "options": "Tally Migration",
+   "reqd": 1
+  },
+  {
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Label"
+  },
+  {
+   "default": "Parsed",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Parsed\nApplied\nSuperseded"
+  },
+  {
+   "default": "Folder",
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Source",
+   "options": "Folder\nGateway\nUpload"
+  },
+  {
+   "fieldname": "folder",
+   "fieldtype": "Data",
+   "label": "Folder"
+  },
+  {
+   "fieldname": "cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "is_baseline",
+   "fieldtype": "Check",
+   "label": "First (baseline) migration",
+   "read_only": 1
+  },
+  {
+   "fieldname": "voucher_from",
+   "fieldtype": "Date",
+   "label": "Vouchers From",
+   "read_only": 1
+  },
+  {
+   "fieldname": "voucher_to",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Vouchers To",
+   "read_only": 1
+  },
+  {
+   "fieldname": "vouchers",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Vouchers",
+   "read_only": 1
+  },
+  {
+   "fieldname": "masters",
+   "fieldtype": "Int",
+   "label": "Masters",
+   "read_only": 1
+  },
+  {
+   "fieldname": "parsed_on",
+   "fieldtype": "Datetime",
+   "label": "Parsed On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "data_file",
+   "fieldtype": "Data",
+   "label": "Parsed data file",
+   "read_only": 1
+  },
+  {
+   "fieldname": "files",
+   "fieldtype": "Code",
+   "label": "Files",
+   "options": "JSON",
+   "read_only": 1
+  },
+  {
+   "fieldname": "delta",
+   "fieldtype": "Code",
+   "label": "Changes against the migrated data",
+   "options": "JSON",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-11 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Tally Migrator",
+ "name": "Tally Snapshot",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}

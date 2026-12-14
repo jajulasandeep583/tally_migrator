@@ -600,6 +600,63 @@ def _stk08(ctx, fig):
 	return R("Pass" if m >= n or n == 0 else "Warning", m, f"{m} BOMs for {n} Tally items with BOM")
 
 
+@check("STK-09", "Stock", "Physical stock counts: same-day bills keyed before the count but placed after it by Tally (ask the client)")
+def _stk09(ctx, fig):
+	"""Rashmi 07-08-2026: count 32 keyed after a purchase of 32, but Tally's internal order put the count first -> 64.
+	Clients compare ERPNext with Tally's screen; let them choose the option 'Physical stock count order' before go-live."""
+	from tally_migrator.engine import physical_order
+
+	rows = physical_order.findings(ctx.vouchers())
+	if not rows:
+		return R("Pass", 0, "every count is in the same place in both of Tally's orders")
+	screen = ctx.opt("physical_stock_order") == physical_order.SCREEN
+	big = [r for r in rows if abs(r["qty_effect"]) >= 1]
+	det = [f"{r['date']} {r['count_no']} {r['item']}: counted {r['counted']:g}; keyed before, placed after: {', '.join(r['keyed_before_placed_after']) or '-'}"
+		   f"{'; keyed after, placed before: ' + ', '.join(r['keyed_after_placed_before']) if r['keyed_after_placed_before'] else ''}"
+		   f" -> stock {'+' if r['qty_effect'] > 0 else ''}{r['qty_effect']:g} vs Tally's screen" for r in rows]
+	head = ("Posted in Tally screen order (option). Tally's Stock Summary differs for these items - tell the client. " if screen else
+			"Posted in Tally internal order = Tally's Stock Summary. ASK THE CLIENT: if they compare with Tally's screen, set "
+			"'Physical stock count order' = Tally screen order and re-post the vouchers. ")
+	return R("Info" if screen else ("Warning" if big else "Info"), len(rows), head + " | ".join(det[:40]), rows)
+
+
+def _skeleton(name):
+	"""Spelling skeleton: letters/digits only, lower case, no vowels, no doubled letters ('Doddle Craft' == 'Doodle Craft')."""
+	import re
+
+	s = re.sub(r"[^a-z0-9]", "", (name or "").lower())
+	s = re.sub(r"[aeiou]", "", s)
+	return re.sub(r"(.)\1+", r"\1", s)
+
+
+@check("STK-10", "Stock", "Same item under two spellings in Tally (opening on one name, sales on the other)")
+def _stk10(ctx, fig):
+	"""Rashmi: opening 4 on 'Doddle Craft S&S', every sale on 'Doodle Craft S&S' -> Tally shows +4 and -3. Ask for one physical count."""
+	used = collections.Counter()
+	for v in ctx.vouchers(include_before=True):
+		for i in v.get("inv") or []:
+			if i.get("item"):
+				used[i["item"]] += 1
+	close = {n: flt(x.get("qty")) for n, x in ((fig.bal or {}).get("items") or {}).items()}
+	groups = collections.defaultdict(list)
+	for n in ctx.I:
+		k = _skeleton(n)
+		if len(k) >= 4:
+			groups[k].append(n)
+	rows = []
+	for k, names in groups.items():
+		if len(names) < 2:
+			continue
+		active = [n for n in names if used.get(n) or abs(close.get(n, 0)) > 1e-9]
+		if len(active) < 2 and not any(close.get(n, 0) < 0 for n in names):
+			continue
+		rows.append({"names": names, "tally_closing": {n: close.get(n, 0) for n in names}, "vouchers": {n: used.get(n, 0) for n in names}})
+	if not rows:
+		return R("Pass", 0, "no item names that differ only in spelling")
+	det = ["; ".join(f"'{n}' closing {r['tally_closing'][n]:g}, {r['vouchers'][n]} vch" for n in r["names"]) for r in rows]
+	return R("Warning", len(rows), "Possibly one item under two names - ask the client for ONE physical count and which name to keep: " + " | ".join(det[:30]), rows)
+
+
 # ============================================================================================== 5. receivables / payables, bill-wise
 def _bill_recon(ctx, fig):
 	if getattr(fig, "_br", None) is not None:

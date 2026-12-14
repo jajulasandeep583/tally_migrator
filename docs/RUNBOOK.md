@@ -59,6 +59,12 @@ The same actions are available from the browser: open **Tally Migration** → **
 
 Every step can be re-run safely. Anything already posted is skipped, because the **Tally Record Map** remembers each Tally GUID.
 
+## 3b. Stock questions for the client (always)
+- **STK-09**: counts keyed after same-day bills. Clients compare with Tally's screen - if they agree the count is the stock after those bills, set *Physical stock count order* = Tally screen order and re-post vouchers on a fresh site.
+- **STK-10**: same item under two spellings - one physical count, one name kept.
+- Negative opening stock (NEGATIVE_OPENING_STOCK) - physical count before go-live.
+- Export Tally's own **Stock Summary** and explain every difference in writing.
+
 ## 4. Go-live sign-off
 
 All of these must hold:

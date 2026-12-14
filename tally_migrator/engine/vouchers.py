@@ -273,6 +273,11 @@ def run(ctx, only=None, limit=0):
 	counts = collections.Counter()
 	n = 0
 	vlist = ctx.vouchers()
+	from tally_migrator.engine import physical_order
+
+	if ctx.opt("physical_stock_order") == physical_order.SCREEN:
+		# counts go after the same-day bills keyed before them (what the client sees on Tally's screen), see STK-09
+		vlist = physical_order.reorder(vlist)
 	for v in vlist:
 		if only and only not in (v["type"], v["number"], v.get("base_type")):
 			continue

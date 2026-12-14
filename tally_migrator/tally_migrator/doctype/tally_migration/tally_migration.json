@@ -25,6 +25,7 @@
   "opt_sb",
   "perpetual_inventory",
   "allow_negative_stock",
+  "physical_stock_order",
   "create_unused_masters",
   "keep_voucher_numbers",
   "migrate_open_orders",
@@ -156,6 +157,14 @@
    "fieldname": "allow_negative_stock",
    "fieldtype": "Check",
    "label": "Allow negative stock (as Tally does)"
+  },
+  {
+   "default": "Tally internal order (matches Tally's Stock Summary)",
+   "description": "Where a Physical Stock count sits in its day. Check STK-09 in the audit and ask the client before go-live: clients compare ERPNext with Tally's screen, where the count comes after the bills keyed before it.",
+   "fieldname": "physical_stock_order",
+   "fieldtype": "Select",
+   "label": "Physical stock count order",
+   "options": "Tally internal order (matches Tally's Stock Summary)\nTally screen order (count after the bills keyed before it)"
   },
   {
    "default": "0",
@@ -305,7 +314,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-11 10:00:00.000000",
+ "modified": "2026-12-14 21:00:00.000000",
  "modified_by": "Administrator",
  "module": "Tally Migrator",
  "name": "Tally Migration",

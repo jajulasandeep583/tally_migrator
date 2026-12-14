@@ -731,6 +731,9 @@ def vouchers(c):
 		  sid="PH01", daypos=2, narration="count later in the day")
 	c.vch("Physical Stock", "2026-06-04", "PHY/002", [], [dict(item="Spares", qty=62, rate=0, amount=0.0, deemed=True, godowns=[dict(godown="Main Location", qty=62, amount=0.0)])],
 		  sid="PH02", daypos=1, narration="count earlier in the day (entered after PHY/001)")
+	# keyed BEFORE both counts (MASTERID lower) but Tally's internal order puts it AFTER them -> STK-09 (Rashmi 07-08-2026 case)
+	c.vch("Stock Journal", "2026-06-04", "SJ/003", [], [dict(item="Spares", qty=5, rate=50, amount=250.0, dir="in", godowns=[dict(godown="Main Location", qty=5, amount=250.0)])],
+		  sid="PH03", daypos=3, narration="spares received, keyed before the counts", sj=True)
 	c.vch("Rejections In", "2026-06-05", "RI/001", [dict(ledger="Anand Stores", amount=0.0, party=True)],
 		  [dict(item="Ceiling Fan", qty=1, rate=1800, amount=-1800.0, deemed=True, alloc=[], godowns=[dict(godown="Main Location", qty=1, amount=-1800.0)])], sid="RI01",
 		  party="Anand Stores", narration="customer returned a fan without credit note")

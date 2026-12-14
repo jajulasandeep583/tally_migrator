@@ -5,7 +5,7 @@ This Frappe / ERPNext v16 app moves a Tally company into ERPNext. It covers ever
 You can run it again from a **later Tally backup**. It posts only what is new, handles altered, deleted and cancelled vouchers as you choose, and never disturbs entries typed into ERPNext.
 
 - **How to run a customer migration:** [docs/RUNBOOK.md](docs/RUNBOOK.md)
-- **Scenarios handled (159), with the test that proves each one:** [docs/SCENARIOS.md](docs/SCENARIOS.md)
+- **Scenarios handled (161), with the test that proves each one:** [docs/SCENARIOS.md](docs/SCENARIOS.md)
 
 ## Install
 

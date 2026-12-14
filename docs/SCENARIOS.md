@@ -204,6 +204,8 @@ Test results (company "Sai Krishna Traders", 2026-12-11), in both non-perpetual 
 | L6 | Delivery note / receipt note | DN / PR | `D01`, `RN01` |
 | L7 | Back-dated stock entries | Repost Item Valuation run inline | stock reposts run inline |
 | L8 | Stock journal with ledger lines (additional cost) | Separate journal | STOCK_JOURNAL_WITH_LEDGERS (code) |
+| L9 | Physical stock keyed AFTER same-day bills, but Tally's internal order puts it BEFORE them (Tally counts those bills twice; the client's screen shows the count after them) | Listed for the client with the qty effect; option *Physical stock count order* = Tally screen order posts the count after the bills keyed before it and moves bills keyed after it behind it | STK-09; real case Rashmi 07-08-2026 (count 32 + purchase 32 = 64) |
+| L10 | Same item under two spellings (opening on one name, sales on the other) | Listed for one physical count | STK-10; real case Rashmi Doddle/Doodle Craft |
 
 ## M. Orders, memo, optional, cancelled, unknown types
 
@@ -254,7 +256,7 @@ Test results (company "Sai Krishna Traders", 2026-12-11), in both non-perpetual 
 | Source | SRC-01..08: files read, counts, unknown fields kept, period covered |
 | Completeness | CNT-01..10: every voucher accounted for, failures, skip reasons, documents submitted, duplicates, Tally changes waiting |
 | Trial balance | TB-01..10: every ledger = ERPNext account / party, banks, GST per head, revenue movement, balanced TB, opening difference, profit |
-| Stock | STK-01..08: qty and value per item, godown, batch, expiry, negative stock, Stock In Hand = stock ledger, BOMs |
+| Stock | STK-01..10: qty and value per item, godown, batch, expiry, negative stock, Stock In Hand = stock ledger, BOMs, physical stock count order (STK-09), same item under two spellings (STK-10) |
 | Receivables / payables | AR-01..08: open bills per party both sides, advance-vs-outstanding, allocations, references, returns linked |
 | GST | GST-01..15: HSN on every line incl. freight, 6/8 digits, POS, GSTIN, RCM, exports, company GSTIN / PAN |
 | Masters | MST-01..13: HSN, addresses, GSTIN, fixed-asset and bank account types … |
